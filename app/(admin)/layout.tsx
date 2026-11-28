@@ -1,14 +1,13 @@
-import { auth, signOut } from '@/auth';
+import { signOut } from '@/auth';
 
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   // Admin (leader-facing) section. Access is enforced by middleware.ts, which
-  // redirects unauthenticated users to /login before they reach these routes.
-  const session = await auth();
-
+  // redirects unauthenticated users to /login, so anyone who reaches this
+  // layout is already signed in.
   return (
     <section className="max-w-3xl mx-auto">
       <div className="mb-4 flex items-center justify-between gap-4">
@@ -16,21 +15,19 @@ export default async function AdminLayout({
           Admin area
         </p>
 
-        {session?.user ? (
-          <form
-            action={async () => {
-              'use server';
-              await signOut({ redirectTo: '/' });
-            }}
+        <form
+          action={async () => {
+            'use server';
+            await signOut({ redirectTo: '/' });
+          }}
+        >
+          <button
+            type="submit"
+            className="rounded-md border border-gray-300 px-3 py-1 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-gray-800"
           >
-            <button
-              type="submit"
-              className="rounded-md border border-gray-300 px-3 py-1 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-gray-800"
-            >
-              Sign out
-            </button>
-          </form>
-        ) : null}
+            Sign out
+          </button>
+        </form>
       </div>
 
       {children}
