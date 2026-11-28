@@ -14,9 +14,19 @@ const merriweather = Merriweather({
 });
 
 export const metadata: Metadata = {
-  title: 'Sacrament Meeting Planner',
+  title: {
+    default: 'Sacrament Meeting Planner',
+    template: '%s | Sacrament Meeting Planner',
+  },
   description:
     'Plan and view sacrament meeting agendas for Maple Creek 3rd Ward.',
+  openGraph: {
+    title: 'Sacrament Meeting Planner',
+    description:
+      'Plan and view sacrament meeting agendas for Maple Creek 3rd Ward.',
+    siteName: 'Sacrament Meeting Planner',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
