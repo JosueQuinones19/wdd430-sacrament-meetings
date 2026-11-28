@@ -1,7 +1,14 @@
 import MeetingCard from '@/components/MeetingCard';
 import MeetingSearch from '@/components/MeetingSearch';
 import Pagination from '@/components/Pagination';
+import type { Metadata } from 'next';
 import { getMeetings, getMeetingsTotalPages } from '@/lib/meetings-db';
+
+export const metadata: Metadata = {
+  title: 'Meetings',
+  description:
+    'Browse upcoming and past sacrament meeting agendas for Maple Creek 3rd Ward.',
+};
 
 export default async function MeetingsPage({
   searchParams,
